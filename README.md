@@ -42,6 +42,33 @@ gveo video "紙船漂在平靜的池塘上，微微漣漪" -d 4 -r 360p
 gveo video "鏡頭慢慢推近" -i .\start.png -a 9:16 -d 8   # 圖生影片
 ```
 
+## MCP server（讓 Claude 直接呼叫）
+
+`gveo mcp` 以 stdio 執行 MCP server，提供四個工具：
+
+| 工具 | 說明 |
+|---|---|
+| `generate_image` | prompt、model、aspect_ratio、resolution、reference_images、out_dir |
+| `generate_video` | prompt、model、aspect_ratio、resolution、duration_seconds（3–15）、reference_files、out_dir |
+| `list_models` | 列出模型別名 |
+| `check_status` | 檢查登入狀態與是否未選 API key |
+
+結果預設存到 `~/.gveo/outputs`（可用環境變數 `GVEO_OUT` 改），工具回傳檔案的絕對路徑。
+
+註冊到 Claude Code（所有專案可用）：
+
+```powershell
+claude mcp add --scope user gveo -- gveo mcp
+```
+
+或在 Claude Desktop / 其他 MCP client 的設定加入：
+
+```json
+{ "mcpServers": { "gveo": { "command": "gveo", "args": ["mcp"] } } }
+```
+
+需先在終端機執行過一次 `gveo login`。每次生成會跳出 Chrome 視窗，完成後自動關閉；同一時間只會執行一個生成。
+
 ## 共用選項
 
 | 選項 | 說明 |

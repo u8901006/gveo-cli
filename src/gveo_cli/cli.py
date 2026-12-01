@@ -142,5 +142,12 @@ def video(prompt, model, aspect, resolution, duration, refs, **common):
          refs=list(refs), **common)
 
 
+@main.command("mcp")
+def mcp_cmd():
+    """Run the MCP server over stdio (for Claude and other MCP clients)."""
+    from .mcp_server import run
+    run()
+
+
 if __name__ == "__main__":
     main()

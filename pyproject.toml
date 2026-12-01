@@ -8,6 +8,7 @@ license = { text = "MIT" }
 dependencies = [
     "click>=8.1",
     "playwright>=1.45",
+    "mcp>=1.2",
 ]
 
 [project.scripts]
